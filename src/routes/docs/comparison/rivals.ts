@@ -8,7 +8,7 @@ export const rivals = [
 		delivery: 'npm dependency',
 		styling: 'Tailwind 4, included',
 		theming: 'Three CSS variables, the rest mixed with color-mix',
-		scope: `${stats.components} components, including motion effects`,
+		scope: `${stats.components} components, motion effects and ${stats.templates} page templates`,
 		pick: 'you want styled components you can upgrade, themed from three colors.'
 	},
 	{
@@ -17,7 +17,7 @@ export const rivals = [
 		delivery: 'A CLI copies the source into your repo',
 		styling: 'Tailwind, yours to edit after copying',
 		theming: 'CSS variables in the copied files',
-		scope: 'Large, built on Bits UI',
+		scope: 'Large, built on Bits UI, plus copyable blocks',
 		pick: 'you want to own every component and rewrite it freely.'
 	},
 	{

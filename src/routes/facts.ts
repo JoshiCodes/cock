@@ -14,11 +14,15 @@ export const bundle = measured;
 
 export const version = pkg.version;
 
+// Not imported, only counted, so this does not pull the templates into every page.
+const templateCount = Object.keys(import.meta.glob('./templates/library/*/*.svelte')).length;
+
 const baseline = bundle.rows[0].gzip;
 const everything = bundle.rows[bundle.rows.length - 1].gzip;
 
 export const stats = {
 	components: componentCount,
+	templates: templateCount,
 	/** One page per catalog entry; parts share their component's page. */
 	pages: components.length,
 	runtimeDependencies: Object.keys(pkg.dependencies).length,
