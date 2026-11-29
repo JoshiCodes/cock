@@ -1,4 +1,4 @@
-<!-- The frame most products start from: a sidebar with sections and a workspace switcher, a top bar with search, and room for the page. -->
+<!-- The frame most products start from: a sidebar that folds to icons with ⌘B, a top bar with search, and room for the page. -->
 <script lang="ts" module>
 	export const meta = {
 		height: 680,
@@ -27,6 +27,7 @@
 <script lang="ts">
 	import {
 		Avatar,
+		Badge,
 		Button,
 		Card,
 		DropdownMenu,
@@ -36,11 +37,20 @@
 		MenuLabel,
 		MenuSeparator,
 		Progress,
-		Tooltip
+		Sidebar,
+		SidebarGroup,
+		SidebarItem,
+		Skeleton
 	} from '@joshicodes/cock';
 
 	let { width = 'full', workspace = 'Northstar' }: { width?: 'full' | 'rail'; workspace?: string } =
 		$props();
+
+	// Follows the option, but the fold button and ⌘B still work.
+	let collapsed = $state(false);
+	$effect.pre(() => {
+		collapsed = width === 'rail';
+	});
 
 	let current = $state('Overview');
 
@@ -70,94 +80,62 @@
 	];
 </script>
 
-{#snippet link(item: { name: string; icon: string; count?: number })}
-	<a
-		href="/"
-		aria-current={current === item.name ? 'page' : undefined}
-		aria-label={width === 'rail' ? item.name : undefined}
-		onclick={(event) => {
-			event.preventDefault();
-			current = item.name;
-		}}
-		class="flex h-9 items-center gap-2.5 rounded-md px-2.5 text-sm text-fg-muted transition-colors hover:bg-muted hover:text-fg aria-[current=page]:bg-muted aria-[current=page]:font-medium aria-[current=page]:text-fg {width ===
-		'rail'
-			? 'justify-center'
-			: ''}"
-	>
-		<svg
-			viewBox="0 0 20 20"
-			class="size-4 shrink-0"
-			fill="none"
-			stroke="currentColor"
-			stroke-width="1.6"
-			stroke-linejoin="round"
-			aria-hidden="true"
-		>
-			<path d={item.icon} />
-		</svg>
-		{#if width === 'full'}
-			<span class="flex-1">{item.name}</span>
-			{#if item.count}
-				<span class="text-xs text-fg-subtle tabular-nums">{item.count}</span>
-			{/if}
-		{/if}
-	</a>
-{/snippet}
-
-<div
-	class="@container grid min-h-[40rem] bg-bg {width === 'rail'
-		? 'grid-cols-[4rem_1fr]'
-		: '@2xl:grid-cols-[15rem_1fr]'}"
->
-	<aside
-		class="flex flex-col border-r border-border bg-surface {width === 'rail'
-			? ''
-			: 'max-@2xl:hidden'}"
-	>
-		<div class="flex h-14 items-center gap-2.5 border-b border-border px-4">
-			<span
-				class="flex size-7 shrink-0 items-center justify-center rounded-md bg-accent text-sm font-semibold text-accent-fg"
-			>
-				{workspace.charAt(0)}
+<div class="@container flex min-h-[40rem] bg-bg">
+	<Sidebar bind:collapsed hotkey="mod+b" class="h-auto">
+		{#snippet header({ collapsed })}
+			<span class="flex min-w-0 items-center gap-2.5">
+				<span
+					class="flex size-7 shrink-0 items-center justify-center rounded-md bg-accent text-sm font-semibold text-accent-fg"
+				>
+					{workspace.charAt(0)}
+				</span>
+				{#if !collapsed}
+					<span class="truncate text-sm font-semibold text-fg">{workspace}</span>
+				{/if}
 			</span>
-			{#if width === 'full'}
-				<span class="truncate text-sm font-semibold text-fg">{workspace}</span>
-			{/if}
-		</div>
+		{/snippet}
 
-		<nav aria-label="Main" class="flex-1 space-y-6 px-2 py-4">
-			{#each sections as section (section.label)}
-				<div>
-					{#if width === 'full'}
-						<p class="px-2 pb-1.5 text-xs font-medium text-fg-subtle">{section.label}</p>
-					{/if}
-					<ul class="space-y-0.5">
-						{#each section.items as item (item.name)}
-							<li>
-								{#if width === 'rail'}
-									<Tooltip content={item.name} placement="right">
-										{@render link(item)}
-									</Tooltip>
-								{:else}
-									{@render link(item)}
-								{/if}
-							</li>
-						{/each}
-					</ul>
-				</div>
-			{/each}
-		</nav>
+		{#each sections as section (section.label)}
+			<SidebarGroup label={section.label}>
+				{#each section.items as item (item.name)}
+					<SidebarItem
+						label={item.name}
+						active={current === item.name}
+						onclick={() => (current = item.name)}
+					>
+						{#snippet icon()}
+							<svg
+								viewBox="0 0 20 20"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="1.6"
+								stroke-linejoin="round"
+							>
+								<path d={item.icon} />
+							</svg>
+						{/snippet}
+						{#snippet trailing()}
+							{#if item.count}
+								<Badge size="sm" variant="accent">{item.count}</Badge>
+							{/if}
+						{/snippet}
+					</SidebarItem>
+				{/each}
+			</SidebarGroup>
+		{/each}
 
-		{#if width === 'full'}
-			<div class="m-3 rounded-md border border-border p-3">
+		{#snippet footer({ collapsed })}
+			{#if collapsed}
+				<Progress value={64} size="sm" label="Storage used" />
+			{:else}
 				<p class="text-xs font-medium text-fg">Storage</p>
 				<Progress value={64} size="sm" label="Storage used" class="mt-2" />
 				<p class="mt-2 text-xs text-fg-muted">6.4 of 10 GB used</p>
-			</div>
-		{/if}
-	</aside>
+			{/if}
+		{/snippet}
+	</Sidebar>
 
-	<div class="flex min-w-0 flex-col">
+	<div class="flex min-w-0 flex-1 flex-col">
 		<header class="flex h-14 items-center gap-3 border-b border-border px-4 @2xl:px-6">
 			<div class="relative max-w-sm flex-1">
 				<Input type="search" placeholder="Search" aria-label="Search" size="sm" />
@@ -168,10 +146,10 @@
 			<div class="ml-auto flex items-center gap-2">
 				<Button size="sm">New project</Button>
 				<DropdownMenu placement="bottom-end" label="Account">
-					{#snippet trigger(props)}
-						<button {...props} class="cursor-pointer rounded-full" aria-label="Account">
+					{#snippet trigger(attrs)}
+						<Button {...attrs} variant="ghost" size="icon" aria-label="Account">
 							<Avatar name="Avery Lindqvist" size="sm" />
-						</button>
+						</Button>
 					{/snippet}
 					<MenuLabel>avery@northstar.co</MenuLabel>
 					<MenuItem>Profile</MenuItem>
@@ -189,10 +167,7 @@
 				{#each ['This week', 'Open items', 'Shared with you'] as title (title)}
 					<Card padding="md" class="min-h-32">
 						<p class="text-sm font-medium text-fg">{title}</p>
-						<div class="mt-4 space-y-2" aria-hidden="true">
-							<div class="h-2 w-3/4 rounded-full bg-muted"></div>
-							<div class="h-2 w-1/2 rounded-full bg-muted"></div>
-						</div>
+						<div class="mt-4"><Skeleton lines={2} /></div>
 					</Card>
 				{/each}
 			</div>

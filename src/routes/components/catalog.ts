@@ -695,7 +695,25 @@ export const components: ComponentMeta[] = [
 			'A sidebar does not hide itself on phones. Put the vertical navbar in a `Drawer` there, as in the last example.',
 			'Clicking a link closes the folded menu, which matters with client-side routing where the page never reloads.'
 		],
-		related: ['breadcrumb', 'tabs', 'drawer']
+		related: ['sidebar', 'breadcrumb', 'tabs', 'drawer']
+	},
+	{
+		name: 'Sidebar',
+		slug: 'sidebar',
+		category: 'navigation',
+		summary: 'The app frame on the left, folding down to a rail of icons.',
+		description:
+			'The column most products are built around: a header for the logo or workspace, sections of links, and a footer for the person signed in. Fold it and it becomes a rail of icons that name themselves on hover, so the page gets the room back without losing its way around.',
+		parts: ['SidebarGroup', 'SidebarItem'],
+		keyboard: [['hotkey', 'Folds and unfolds the sidebar, when you pass one such as `mod+b`']],
+		notes: [
+			'Renders an `<aside>` with a labelled `<nav>` and real lists inside. The fold button carries `aria-expanded` and points at the navigation it controls.',
+			'An item with `href` is a link and gets `aria-current="page"` when it matches `current`. Without `href` it is a button, for apps that switch views in place; pass `active` then.',
+			'On the rail, item labels move into tooltips and stay readable to screen readers, and group headings become thin rules. Give every item an icon if the sidebar can fold.',
+			'`header` and `footer` receive `{ collapsed }`, so they can show a logo mark instead of the full name when there is no room.',
+			'It does not hide itself on phones. Put it in a `Drawer` there with `collapsible={false}`, or reach for `Navbar` when a plain list of links is all you need.'
+		],
+		related: ['navbar', 'drawer', 'tooltip']
 	},
 	{
 		name: 'Collapsible',
@@ -1009,6 +1027,7 @@ const titles: Record<string, string> = {
 	Scramble: 'Text scramble effect for Svelte',
 	Separator: 'Svelte separator and divider',
 	Skeleton: 'Skeleton loading placeholder for Svelte',
+	Sidebar: 'Collapsible sidebar for Svelte apps',
 	Sparkline: 'Svelte sparkline, no chart library',
 	Spinner: 'Loading spinner for Svelte',
 	Stat: 'Stat tiles for Svelte dashboards',

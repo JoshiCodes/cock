@@ -8,6 +8,7 @@
 
 <script lang="ts">
 	import {
+		Alert,
 		Button,
 		Card,
 		Checkbox,
@@ -35,11 +36,10 @@
 <section class="@container flex justify-center bg-muted px-5 py-12">
 	<Card padding="lg" class="w-full max-w-lg">
 		{#if sent}
-			<h2 class="text-xl font-semibold tracking-tight text-fg">Thank you.</h2>
-			<p class="mt-2 text-sm text-fg-muted">
+			<Alert variant="success" title="Thank you.">
 				Someone on the team reads every one of these. If you asked us to get back to you, we will
 				within two working days.
-			</p>
+			</Alert>
 		{:else}
 			<h2 class="text-xl font-semibold tracking-tight text-fg">How was your experience?</h2>
 			<p class="mt-1 text-sm text-fg-muted">It takes a minute and it shapes what we build next.</p>

@@ -66,6 +66,12 @@
 		marquee, reveal and confetti usually mean another dependency. They are in here, and they all
 		settle on their final state under <Code>prefers-reduced-motion</Code>.
 	</p>
+	<p>
+		<strong class="font-medium text-fg">Templates stay on the package.</strong> There are
+		{stats.templates} <a href="/templates">page templates</a>: sign-ins, pricing, dashboards, an app
+		shell. You copy one as a single file with the options you picked baked in, but it is built from
+		the kit's components rather than copied markup, so it keeps getting the upgrades too.
+	</p>
 
 	<h2 id="not">What it is not</h2>
 	<ul>
@@ -75,13 +81,12 @@
 			compete with it.
 		</li>
 		<li>
-			<strong class="font-medium text-fg">Not as deep on hard widgets.</strong> The combobox is new and
-			filters a list you already have; it does not fetch as you type. There is no date picker, virtualized
-			list or tree. Those are months of accessibility work each, and the libraries above have already
-			done it.
+			<strong class="font-medium text-fg">Not as deep on hard widgets.</strong> The combobox filters a
+			list you already have; it does not fetch as you type. There is no date picker and no virtualized
+			list. Those are months of accessibility work each, and the libraries above have already done it.
 		</li>
 		<li>
-			<strong class="font-medium text-fg">Not battle-tested.</strong> It is new, and it is largely one
+			<strong class="font-medium text-fg">Not battle-tested.</strong> It is young, and it is largely one
 			person's taste. The bits that exist are tested by use rather than by a suite.
 		</li>
 		<li>

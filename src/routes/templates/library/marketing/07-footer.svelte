@@ -10,7 +10,7 @@
 </script>
 
 <script lang="ts">
-	import { Link, StatusDot, ThemeToggle } from '@joshicodes/cock';
+	import { Link, Separator, StatusDot, ThemeToggle } from '@joshicodes/cock';
 
 	let { status = true, brand = 'fieldnote' }: { status?: boolean; brand?: string } = $props();
 
@@ -54,8 +54,9 @@
 			{/each}
 		</div>
 
+		<Separator class="mx-auto mt-12 max-w-5xl" />
 		<div
-			class="mx-auto mt-12 flex max-w-5xl flex-wrap items-center justify-between gap-4 border-t border-border pt-6 text-xs text-fg-subtle"
+			class="mx-auto mt-6 flex max-w-5xl flex-wrap items-center justify-between gap-4 text-xs text-fg-subtle"
 		>
 			<div class="flex flex-wrap items-center gap-x-5 gap-y-2">
 				<span>© {new Date().getFullYear()} {brand}</span>

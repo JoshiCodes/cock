@@ -8,7 +8,7 @@
 </script>
 
 <script lang="ts">
-	import { Avatar, Marquee, Rating } from '@joshicodes/cock';
+	import { Avatar, Card, Marquee, Rating } from '@joshicodes/cock';
 
 	let { moving = true }: { moving?: boolean } = $props();
 
@@ -62,16 +62,18 @@
 	</div>
 
 	{#snippet card(quote: (typeof quotes)[number])}
-		<figure class="w-80 shrink-0 rounded-lg border border-border bg-surface p-5 whitespace-normal">
-			<blockquote class="text-sm leading-relaxed text-fg">“{quote.text}”</blockquote>
-			<figcaption class="mt-4 flex items-center gap-2.5 text-xs">
-				<Avatar name={quote.name} size="xs" />
-				<span>
-					<span class="font-medium text-fg">{quote.name}</span>
-					<span class="text-fg-muted"> · {quote.role}</span>
-				</span>
-			</figcaption>
-		</figure>
+		<Card padding="md" class="w-80 shrink-0 whitespace-normal">
+			<figure>
+				<blockquote class="text-sm leading-relaxed text-fg">“{quote.text}”</blockquote>
+				<figcaption class="mt-4 flex items-center gap-2.5 text-xs">
+					<Avatar name={quote.name} size="xs" />
+					<span>
+						<span class="font-medium text-fg">{quote.name}</span>
+						<span class="text-fg-muted"> · {quote.role}</span>
+					</span>
+				</figcaption>
+			</figure>
+		</Card>
 	{/snippet}
 
 	<div class="mt-14">
