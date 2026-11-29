@@ -1,6 +1,6 @@
 {
-	"measuredAt": "2026-11-09",
-	"version": "1.7.0",
+	"measuredAt": "2026-11-10",
+	"version": "1.7.1",
 	"rows": [
 		{
 			"label": "clsx + tailwind-merge (shared baseline)",
