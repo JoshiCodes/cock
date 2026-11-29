@@ -60,9 +60,9 @@ export default defineConfig({
 
 			prerender: {
 				handleMissingId: ({ path, message }) => {
-					// The navbar demos route through #flock, #coops and so on, which
-					// are not anchors on the page and are not meant to be.
-					if (path === '/components/navbar') return;
+					// The navbar and sidebar demos route through #flock, #coops and so
+					// on, which are not anchors on the page and are not meant to be.
+					if (path === '/components/navbar' || path === '/components/sidebar') return;
 					throw new Error(message);
 				}
 			}
