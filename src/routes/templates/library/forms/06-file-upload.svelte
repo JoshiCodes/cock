@@ -62,34 +62,36 @@
 		{#if uploads.length}
 			<ul class="mt-6 space-y-3">
 				{#each uploads as upload (upload.file.name + upload.file.lastModified)}
-					<li class="rounded-md border border-border p-3">
-						<div class="flex items-center gap-3 text-sm">
-							<span class="min-w-0 flex-1 truncate font-medium text-fg">{upload.file.name}</span>
-							<span class="text-xs text-fg-subtle tabular-nums">
-								{upload.error ??
-									(upload.progress < 100
-										? `${Math.round(upload.progress)}%`
-										: size(upload.file.size))}
-							</span>
-							<Button
-								variant="ghost"
-								size="sm"
-								onclick={() => (uploads = uploads.filter((item) => item !== upload))}
-							>
-								Remove
-							</Button>
-						</div>
-						{#if !upload.error}
-							<Progress
-								value={upload.progress}
-								size="sm"
-								variant={upload.progress === 100 ? 'success' : 'accent'}
-								label="Uploading {upload.file.name}"
-								class="mt-2"
-							/>
-						{:else}
-							<p class="mt-1 text-xs text-danger">{upload.error}. Pick a smaller file.</p>
-						{/if}
+					<li>
+						<Card padding="sm">
+							<div class="flex items-center gap-3 text-sm">
+								<span class="min-w-0 flex-1 truncate font-medium text-fg">{upload.file.name}</span>
+								<span class="text-xs text-fg-subtle tabular-nums">
+									{upload.error ??
+										(upload.progress < 100
+											? `${Math.round(upload.progress)}%`
+											: size(upload.file.size))}
+								</span>
+								<Button
+									variant="ghost"
+									size="sm"
+									onclick={() => (uploads = uploads.filter((item) => item !== upload))}
+								>
+									Remove
+								</Button>
+							</div>
+							{#if !upload.error}
+								<Progress
+									value={upload.progress}
+									size="sm"
+									variant={upload.progress === 100 ? 'success' : 'accent'}
+									label="Uploading {upload.file.name}"
+									class="mt-2"
+								/>
+							{:else}
+								<p class="mt-1 text-xs text-danger">{upload.error}. Pick a smaller file.</p>
+							{/if}
+						</Card>
 					</li>
 				{/each}
 			</ul>

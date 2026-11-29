@@ -13,6 +13,7 @@
 		Card,
 		EmptyState,
 		RelativeTime,
+		StatusDot,
 		Tab,
 		TabList,
 		Tabs
@@ -145,9 +146,7 @@
 										<RelativeTime date={note.at} class="mt-0.5 block text-xs text-fg-subtle" />
 									</span>
 									{#if note.unread}
-										<span class="mt-1.5 size-2 shrink-0 rounded-full bg-accent">
-											<span class="sr-only">Unread</span>
-										</span>
+										<StatusDot tone="accent" size="sm" label="Unread" class="mt-1.5" />
 									{/if}
 								</button>
 							</li>

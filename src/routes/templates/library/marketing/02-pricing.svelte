@@ -8,6 +8,7 @@
 
 <script lang="ts">
 	import {
+		Badge,
 		Button,
 		Card,
 		CardContent,
@@ -79,11 +80,9 @@
 					class="flex flex-col {plan.featured ? 'border-accent ring-1 ring-accent' : ''}"
 				>
 					<CardHeader>
-						<CardTitle>
+						<CardTitle class="flex flex-wrap items-center gap-2">
 							{plan.name}
-							{#if plan.featured}<span class="ml-1 text-sm font-normal text-accent"
-									>— most teams pick this</span
-								>{/if}
+							{#if plan.featured}<Badge variant="accent" size="sm">Most teams pick this</Badge>{/if}
 						</CardTitle>
 						<p class="mt-1 text-sm text-fg-muted">{plan.note}</p>
 					</CardHeader>

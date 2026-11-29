@@ -19,7 +19,7 @@
 </script>
 
 <script lang="ts">
-	import { Button, Link } from '@joshicodes/cock';
+	import { Button, Card, Link } from '@joshicodes/cock';
 
 	let { columns = '3', numbered = true }: { columns?: '2' | '3'; numbered?: boolean } = $props();
 
@@ -66,24 +66,21 @@
 			</div>
 		</div>
 
-		<ol
-			class="mt-12 grid gap-px overflow-hidden rounded-lg border border-border bg-border @xl:grid-cols-2 {columns ===
-			'3'
-				? '@4xl:grid-cols-3'
-				: ''}"
-		>
-			{#each features as feature, i (feature.title)}
-				<li class="bg-bg p-6">
-					{#if numbered}
-						<span class="text-sm font-semibold text-accent tabular-nums">
-							{String(i + 1).padStart(2, '0')}
-						</span>
-					{/if}
-					<h3 class="mt-3 font-semibold text-fg">{feature.title}</h3>
-					<p class="mt-2 text-sm leading-relaxed text-fg-muted">{feature.body}</p>
-				</li>
-			{/each}
-		</ol>
+		<Card padding="none" class="mt-12 overflow-hidden">
+			<ol class="grid gap-px bg-border @xl:grid-cols-2 {columns === '3' ? '@4xl:grid-cols-3' : ''}">
+				{#each features as feature, i (feature.title)}
+					<li class="bg-bg p-6">
+						{#if numbered}
+							<span class="text-sm font-semibold text-accent tabular-nums">
+								{String(i + 1).padStart(2, '0')}
+							</span>
+						{/if}
+						<h3 class="mt-3 font-semibold text-fg">{feature.title}</h3>
+						<p class="mt-2 text-sm leading-relaxed text-fg-muted">{feature.body}</p>
+					</li>
+				{/each}
+			</ol>
+		</Card>
 
 		<p class="mt-6 text-sm text-fg-muted">
 			Missing something? <Link href="/">Read the roadmap</Link> or tell us what you need.

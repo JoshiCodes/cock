@@ -25,7 +25,7 @@
 </script>
 
 <script lang="ts">
-	import { Button, Input } from '@joshicodes/cock';
+	import { Button, Card, Input } from '@joshicodes/cock';
 
 	let { tone = 'accent', name = 'The Tuesday Note' }: { tone?: 'accent' | 'plain'; name?: string } =
 		$props();
@@ -40,10 +40,11 @@
 </script>
 
 <section class="@container grid place-items-center bg-bg px-6 py-16">
-	<div
+	<Card
+		padding="none"
 		class="w-full max-w-4xl rounded-xl px-8 py-12 @3xl:px-14 {tone === 'accent'
-			? 'bg-accent text-accent-fg'
-			: 'border border-border bg-surface text-fg'}"
+			? 'border-accent bg-accent text-accent-fg'
+			: 'text-fg'}"
 	>
 		<div class="grid gap-8 @3xl:grid-cols-[1fr_22rem] @3xl:items-center">
 			<div>
@@ -83,5 +84,5 @@
 				</form>
 			{/if}
 		</div>
-	</div>
+	</Card>
 </section>
