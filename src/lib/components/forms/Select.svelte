@@ -35,9 +35,9 @@
 	}: Props = $props();
 
 	const sizes = {
-		sm: 'h-8 pl-2.5 pr-8 text-[0.8125rem]',
+		sm: 'h-8 pl-2.5 pr-8 text-[0.8125rem] leading-5',
 		md: 'h-9 pl-3 pr-9 text-sm',
-		lg: 'h-11 pl-4 pr-10 text-[0.9375rem]'
+		lg: 'h-11 pl-4 pr-10 text-[0.9375rem] leading-6'
 	};
 </script>
 
