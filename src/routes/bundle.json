@@ -1,6 +1,6 @@
 {
-	"measuredAt": "2026-11-29",
-	"version": "1.8.0",
+	"measuredAt": "2026-12-01",
+	"version": "1.9.0",
 	"rows": [
 		{
 			"label": "clsx + tailwind-merge (shared baseline)",
@@ -28,9 +28,9 @@
 		},
 		{
 			"label": "Everything the package exports",
-			"exports": 118,
-			"raw": 271.8,
-			"gzip": 65.4
+			"exports": 119,
+			"raw": 275.4,
+			"gzip": 66.2
 		}
 	],
 	"css": {

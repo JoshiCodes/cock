@@ -45,6 +45,7 @@ export { default as Radio } from './components/forms/Radio.svelte';
 export { default as RadioGroup } from './components/forms/RadioGroup.svelte';
 export { default as Rating } from './components/forms/Rating.svelte';
 export { default as SegmentedControl } from './components/forms/SegmentedControl.svelte';
+export { default as SaveBar } from './components/forms/SaveBar.svelte';
 export { default as Select } from './components/forms/Select.svelte';
 export { default as Slider } from './components/forms/Slider.svelte';
 export { default as Stepper } from './components/forms/Stepper.svelte';

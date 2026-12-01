@@ -1,4 +1,4 @@
-<!-- Account settings in tabs: a profile card that saves with a toast, notification switches with descriptions, and a danger zone that asks first. -->
+<!-- Account settings in tabs: a profile card that brings up a save bar once something changed, notification switches with descriptions, and a danger zone that asks first. -->
 <script lang="ts" module>
 	export const meta = {
 		height: 680,
@@ -31,6 +31,7 @@
 		Field,
 		Input,
 		Modal,
+		SaveBar,
 		Switch,
 		Tab,
 		TabList,
@@ -48,11 +49,31 @@
 		current = tab;
 	});
 
-	let name = $state('Avery Lindqvist');
+	const initial = {
+		name: 'Avery Lindqvist',
+		email: 'avery@northstar.co',
+		about: ''
+	};
+
+	let saved = $state({ ...initial });
+	let profile = $state({ ...initial });
+	let saving = $state(false);
 	let confirming = $state(false);
+
+	let dirty = $derived(
+		profile.name !== saved.name || profile.email !== saved.email || profile.about !== saved.about
+	);
+
+	async function save() {
+		saving = true;
+		await new Promise((resolve) => setTimeout(resolve, 700));
+		saved = { ...profile };
+		saving = false;
+		toast.success('Profile saved');
+	}
 </script>
 
-<section class="@container bg-bg px-6 py-12">
+<section class="@container relative bg-bg px-6 pt-12 pb-24">
 	<div class="mx-auto max-w-3xl">
 		<h2 class="text-2xl font-semibold tracking-tight text-fg">Settings</h2>
 
@@ -71,30 +92,27 @@
 					</CardHeader>
 					<CardContent class="space-y-5">
 						<div class="flex items-center gap-4">
-							<Avatar {name} size="lg" />
+							<Avatar name={profile.name} size="lg" />
 							<Button variant="outline" size="sm">Upload a photo</Button>
 						</div>
 						<div class="grid gap-5 @lg:grid-cols-2">
 							<Field label="Name">
 								{#snippet children(field)}
-									<Input {...field} bind:value={name} autocomplete="name" />
+									<Input {...field} bind:value={profile.name} autocomplete="name" />
 								{/snippet}
 							</Field>
 							<Field label="Email" description="Changing it sends a confirmation link.">
 								{#snippet children(field)}
-									<Input {...field} type="email" value="avery@northstar.co" />
+									<Input {...field} type="email" bind:value={profile.email} />
 								{/snippet}
 							</Field>
 						</div>
 						<Field label="About you" description="A line or two. Shown on your profile card.">
 							{#snippet children(field)}
-								<Textarea {...field} rows={3} autosize />
+								<Textarea {...field} bind:value={profile.about} rows={3} autosize />
 							{/snippet}
 						</Field>
 					</CardContent>
-					<CardFooter divided class="justify-end">
-						<Button onclick={() => toast.success('Profile saved')}>Save</Button>
-					</CardFooter>
 				</Card>
 			</TabPanel>
 
@@ -135,6 +153,15 @@
 			</TabPanel>
 		</Tabs>
 	</div>
+
+	<SaveBar
+		contained
+		show={dirty}
+		{saving}
+		hotkey={false}
+		onsave={save}
+		ondiscard={() => (profile = { ...saved })}
+	/>
 </section>
 
 <Modal bind:open={confirming} title="Delete your account?">
