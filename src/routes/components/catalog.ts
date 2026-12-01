@@ -478,6 +478,25 @@ export const components: ComponentMeta[] = [
 		related: ['tag-input', 'empty-state', 'progress']
 	},
 	{
+		name: 'SaveBar',
+		slug: 'save-bar',
+		category: 'forms',
+		summary: 'A bar that flies in from the bottom while a form has unsaved changes.',
+		description:
+			'Instead of a Save button that sits there all the time, the bar shows up once something changed and leaves again after saving. Drive `show` from your own dirty check; the bar does not look at the form itself.',
+		notes: [
+			'`show` decides everything. Compare the current values with the saved ones and pass the result, so typing a change and undoing it hides the bar again.',
+			'While the bar is shown, ⌘S or Ctrl+S calls `onsave` instead of opening the browser’s save dialog. Pass `hotkey={false}` to leave the shortcut alone.',
+			'`saving` puts a spinner on the button and ignores the shortcut until it is false again, so a slow request is not sent twice.',
+			'`guard` asks before the tab is closed or reloaded while there is something to save. Navigation inside a SvelteKit app is yours to handle with `beforeNavigate`.',
+			'The discard button only appears with `ondiscard`.',
+			'`contained` keeps the bar where it is written and pins it to the bottom of the nearest positioned parent, for a settings panel inside a modal, a drawer or a card. Give that parent `relative` and some bottom padding.',
+			'Otherwise it renders into `<body>`, centered above the bottom edge of the window. Leave some padding at the end of a long form so the bar does not cover the last field.'
+		],
+		keyboard: [['⌘S / Ctrl+S', 'Calls `onsave` while the bar is shown']],
+		related: ['button', 'toaster', 'field']
+	},
+	{
 		name: 'Label',
 		slug: 'label',
 		category: 'forms',

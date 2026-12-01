@@ -1,7 +1,7 @@
 {
 	"name": "@joshicodes/cock",
-	"version": "1.8.1",
-	"description": "Svelte 5 and Tailwind 4 component kit: 93 accessible components, dark mode and theming from three CSS variables.",
+	"version": "1.9.0",
+	"description": "Svelte 5 and Tailwind 4 component kit: 94 accessible components, dark mode and theming from three CSS variables.",
 	"license": "MIT",
 	"author": "JoshiCodes (https://github.com/JoshiCodes)",
 	"homepage": "https://cock.joshicodes.de",
