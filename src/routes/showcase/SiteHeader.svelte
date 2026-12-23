@@ -16,13 +16,14 @@
 		{ href: '/components', label: 'Components' },
 		{ href: '/templates', label: 'Templates' },
 		{ href: '/docs/getting-started', label: 'Docs' },
-		{ href: '/themes', label: 'Themes' }
+		{ href: '/themes', label: 'Themes' },
+		{ href: '/ai', label: 'AI' }
 	];
 </script>
 
 <header class="sticky top-0 z-30 border-b border-border bg-bg">
 	<!-- Docs spans several paths, so the links compare by section rather than by `current`. -->
-	<Navbar collapse="sm" class="mx-auto max-w-7xl border-b-0 lg:px-8">
+	<Navbar collapse="md" class="mx-auto max-w-7xl border-b-0 lg:px-8">
 		{#snippet brand()}
 			<span class="flex items-center gap-3">
 				<a href="/" aria-label="cock, home">
@@ -49,7 +50,7 @@
 				aria-expanded={site.customizing}
 				aria-controls="customize-panel"
 				onclick={() => (site.customizing = !site.customizing)}
-				class="max-sm:w-8 max-sm:px-0"
+				class="max-lg:w-8 max-lg:px-0"
 			>
 				<svg viewBox="0 0 24 24" fill="none" class="size-4" aria-hidden="true">
 					<path
@@ -61,8 +62,8 @@
 					<circle cx="16" cy="7" r="2" stroke="currentColor" stroke-width="1.75" />
 					<circle cx="10" cy="17" r="2" stroke="currentColor" stroke-width="1.75" />
 				</svg>
-				<!-- On a phone the logo, these buttons and the menu toggle share one row. -->
-				<span class="max-sm:sr-only">Customize</span>
+				<!-- Up to a tablet, the logo, links and buttons only share one row without the label. -->
+				<span class="max-lg:sr-only">Customize</span>
 			</Button>
 
 			<ThemeToggle class="size-8" />

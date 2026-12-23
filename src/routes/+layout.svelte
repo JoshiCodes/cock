@@ -29,6 +29,7 @@
 			<p>cock. Yes, it stands for core component kit. We checked twice.</p>
 			<p class="hidden md:block">No roosters were harmed. Several egos were.</p>
 			<div class="flex items-center gap-5">
+				<a href="/ai" class="transition-colors hover:text-fg">Made with AI</a>
 				<a href="/llms.txt" class="transition-colors hover:text-fg">llms.txt</a>
 				<a href="https://github.com/JoshiCodes/cock" class="transition-colors hover:text-fg">
 					Source on GitHub
