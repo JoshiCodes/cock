@@ -168,7 +168,11 @@
 </script>
 
 {#if open}
-	<div class="fixed inset-0 z-50 flex items-start justify-center p-4 pt-[14vh]" use:portal>
+	<div
+		data-ck-modal
+		class="fixed inset-0 z-50 flex items-start justify-center p-4 pt-[14vh]"
+		use:portal
+	>
 		<!-- svelte-ignore a11y_click_events_have_key_events -->
 		<!-- svelte-ignore a11y_no_static_element_interactions -->
 		<div
