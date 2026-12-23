@@ -76,8 +76,8 @@ This project uses @joshicodes/cock (Svelte 5, Tailwind 4).
 		</h1>
 		<p class="text-lg">
 			It is my own project, and I built it for myself. I am meh at frontend but still want to make
-			my own things, so most of the work here was done with AI. No shame in a little help getting it
-			up.
+			my own things, so most of the work here was done with AI, Claude to be exact. No shame in a
+			little help getting it up.
 		</p>
 		<p>
 			It is mainly meant for private use, as cocks tend to be. If you want to play with it too, go
