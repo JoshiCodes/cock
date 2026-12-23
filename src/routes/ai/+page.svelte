@@ -7,11 +7,11 @@
 	const files = [
 		{
 			path: '/llms.txt',
-			what: 'The table of contents. Every component and template in one line, with a link to its page.'
+			what: 'Just the tip. Every component and template in one line, with a link to its page.'
 		},
 		{
 			path: '/llms-full.txt',
-			what: 'The whole API: props, defaults, snippets, events and keyboard behavior. It is long, so it needs a model with room for it.'
+			what: 'The full length: props, defaults, snippets, events and keyboard behavior. It is a lot to take in, so use a model with room for it.'
 		}
 	];
 
@@ -71,20 +71,24 @@ This project uses @joshicodes/cock (Svelte 5, Tailwind 4).
 
 <div class="mx-auto max-w-7xl px-5 lg:px-8">
 	<Prose>
-		<h1 class="text-4xl font-semibold tracking-tight text-fg">Yes, AI made most of this.</h1>
+		<h1 class="text-4xl font-semibold tracking-tight text-fg">
+			Yes, this cock is artificially enhanced.
+		</h1>
 		<p class="text-lg">
-			cock is my own project, and I built it for myself. I am meh at frontend but still want to make
-			my own things, so most of the work here was done with AI.
+			It is my own project, and I built it for myself. I am meh at frontend but still want to make
+			my own things, so most of the work here was done with AI. No shame in a little help getting it
+			up.
 		</p>
 		<p>
-			It is mainly meant for private use. If you want to build something with it too, go ahead, I am
-			happy to see it out in the wild. Just know what you are getting: a personal kit under the
+			It is mainly meant for private use, as cocks tend to be. If you want to play with it too, go
+			ahead, I am happy to see it out in the wild. Just know what you are getting: a personal kit
+			under the
 			<a href="{site.repo}/blob/master/LICENSE">MIT license</a>, which means no warranty. Have a
 			look at the <a href={site.repo}>source</a> before you put anything important on top of it, and
-			<a href="{site.repo}/issues">open an issue</a> if something is broken.
+			<a href="{site.repo}/issues">open an issue</a> if something goes limp.
 		</p>
 
-		<h2 id="use">Use it with your own AI</h2>
+		<h2 id="use">Let your own AI handle it</h2>
 		<p>
 			The docs also exist as two plain text files. Give your AI the links, or paste the contents if
 			it cannot open web pages.
@@ -102,8 +106,8 @@ This project uses @joshicodes/cock (Svelte 5, Tailwind 4).
 
 		<h2 id="prompt">A prompt to start with</h2>
 		<p>
-			Copy it, fill in the last four lines and send it. The more you write there, the less the
-			result looks like every other site.
+			Copy it, fill in the last four lines and send it. Size matters here: the more you write, the
+			less the result looks like every other site.
 		</p>
 		{@render copyable('New website', prompt)}
 
