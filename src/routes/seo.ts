@@ -31,6 +31,7 @@ export const pages = [
 	'/components',
 	'/templates',
 	'/themes',
+	'/ai',
 	...components.map((entry) => `/components/${entry.slug}`),
 	...templateSlugs.map((slug) => `/templates/${slug}`)
 ];

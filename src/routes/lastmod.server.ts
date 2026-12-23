@@ -69,6 +69,7 @@ const guides: Record<string, string[]> = {
 	'/docs/comparison': ['src/routes/docs/comparison/'],
 	'/components': ['src/routes/components/+page.svelte', 'src/routes/components/catalog.ts'],
 	'/themes': ['src/routes/themes/'],
+	'/ai': ['src/routes/ai/'],
 	'/templates': ['src/routes/templates/']
 };
 
