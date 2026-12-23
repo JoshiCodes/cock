@@ -7,7 +7,7 @@
 	let { data } = $props();
 
 	// Grouped in the order the groups are declared, not alphabetically.
-	const order = ['Component types', 'Theme and toasts', 'Actions', 'Helpers'];
+	const order = ['Component types', 'Theme, toasts and confirm', 'Actions', 'Helpers'];
 	let groups = $derived(
 		order
 			.map((title) => ({ title, items: data.types.filter((entry) => entry.group === title) }))
@@ -18,15 +18,15 @@
 <Seo
 	title="TypeScript types in the cock component kit"
 	path="/docs/types"
-	description="Every type the cock component kit exports, written out in full: variants, options, the theme state, toasts, action parameters and the command palette."
+	description="Every type the cock component kit exports, written out in full: variants, options, the theme state, toasts, confirm, action parameters and the command palette."
 />
 
 <Prose>
 	<h1 class="text-3xl font-semibold tracking-tight text-fg">Types</h1>
 	<p class="text-lg">
-		Every type the package exports, printed from the source. The prop tables link here whenever a
-		prop is typed as one of them, so <Code>variant?: ButtonVariant</Code> is one click away from the six
-		strings it allows.
+		Everybody has a type. These are all of ours, printed from the source. The prop tables link here
+		whenever a prop is typed as one of them, so <Code>variant?: ButtonVariant</Code> is one click away
+		from the six strings it allows.
 	</p>
 	<p>
 		You rarely need to import any of these. Props are inferred, and the union types exist so your

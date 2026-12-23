@@ -1,3 +1,4 @@
+<!-- On hover or whenever the text changes. It gets flustered easily. -->
 <script lang="ts">
 	import { Badge, Button, Scramble } from '@joshicodes/cock';
 

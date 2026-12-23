@@ -121,7 +121,7 @@
 			<p class="mt-4 leading-relaxed text-fg-muted">
 				Surfaces, borders, hover states and secondary text are mixed from the background, the text
 				color and the accent with <code class="font-mono text-sm text-accent">color-mix</code>. No
-				theme file, no build step, and it works on a subtree as happily as on the page.
+				theme file, no build step, and it looks good in anything.
 			</p>
 			<div class="mt-6 flex flex-wrap gap-3">
 				<Button variant="outline" href="/docs/theming">How theming works</Button>
@@ -141,6 +141,7 @@
 				<h2 class="mt-4 text-3xl font-semibold tracking-tight text-fg">
 					Four of the {stats.components}
 				</h2>
+				<p class="mt-4 leading-relaxed text-fg-muted">Go on, touch them. They are live.</p>
 			</div>
 			<Button variant="outline" href="/components">See all {stats.components}</Button>
 		</div>
@@ -169,8 +170,8 @@
 					Next to shadcn-svelte, Bits UI and Skeleton
 				</h2>
 				<p class="mt-4 max-w-2xl leading-relaxed text-fg-muted">
-					They are all good, and they are not trying to be the same thing. Here is when each one is
-					the right call, this one included.
+					Everybody compares, nobody admits it. They are all good, and they are not trying to be the
+					same thing. Here is when each one is the right call, this one included.
 				</p>
 			</div>
 			<Button variant="outline" href="/docs/comparison">The whole comparison</Button>
@@ -220,8 +221,9 @@
 			<Badge variant="outline">Measured</Badge>
 			<h2 class="mt-4 text-3xl font-semibold tracking-tight text-fg">What it costs</h2>
 			<p class="mt-4 max-w-2xl leading-relaxed text-fg-muted">
-				Real bundles, not estimates: the package built, minified and gzipped, with Svelte left out
-				of the total. Importing one component does not pull in the other {stats.components - 1}.
+				The one place where smaller is better. Real bundles, measured from the base: the package
+				built, minified and gzipped, with Svelte left out of the total. Importing one component does
+				not pull in the other {stats.components - 1}.
 			</p>
 		</div>
 

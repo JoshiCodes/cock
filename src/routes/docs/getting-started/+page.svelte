@@ -29,7 +29,7 @@ export const handle = async ({ event, resolve }) =>
 
 	const layout =
 		`<script lang="ts">
-	import { Toaster } from '@joshicodes/cock';
+	import { ConfirmDialog, Toaster } from '@joshicodes/cock';
 
 	let { children } = $props();
 <` +
@@ -37,7 +37,8 @@ export const handle = async ({ event, resolve }) =>
 
 {@render children()}
 
-<Toaster position="bottom-right" />`;
+<Toaster position="bottom-right" />
+<ConfirmDialog />`;
 
 	const usage =
 		`<script lang="ts">
@@ -77,7 +78,7 @@ export const handle = async ({ event, resolve }) =>
 	<h1 class="text-3xl font-semibold tracking-tight text-fg">Getting started</h1>
 	<p class="text-lg">
 		Five minutes from an empty SvelteKit project to working components. You need Svelte 5 and
-		Tailwind 4; everything else comes with the package.
+		Tailwind 4; everything else comes with the package. Take twenty if you want to enjoy it.
 	</p>
 
 	<dl
@@ -99,7 +100,8 @@ export const handle = async ({ event, resolve }) =>
 	<h2 id="install">1. Install</h2>
 	<p>
 		The package is on the public npm registry. Its only runtime dependencies are
-		<Code>clsx</Code> and <Code>tailwind-merge</Code>.
+		<Code>clsx</Code> and <Code>tailwind-merge</Code>. It goes in within seconds. No performance
+		anxiety.
 	</p>
 	<div class="mt-5"><InstallTabs /></div>
 
@@ -107,7 +109,7 @@ export const handle = async ({ event, resolve }) =>
 	<p>
 		Add one import to the stylesheet that already pulls in Tailwind. It brings the design tokens,
 		the <Code>dark</Code> variant, the base layer, and a <Code>@source</Code> directive so Tailwind sees
-		the class names used inside the package.
+		the class names used inside the package. Order matters: Tailwind goes in first.
 	</p>
 	<div class="mt-5 overflow-hidden rounded-lg border border-border">
 		<CodeBlock code={tailwind} label="src/app.css" />
@@ -122,7 +124,7 @@ export const handle = async ({ event, resolve }) =>
 		Dark mode is a <Code>dark</Code> class on <Code>&lt;html&gt;</Code>, and the stored preference
 		lives in local storage. A server cannot read local storage, so without help the page renders in
 		the wrong scheme and corrects itself one frame later — the white flash every dark site starts
-		out with.
+		out with. Nobody asked to be flashed.
 	</p>
 	<p>
 		The kit ships a hook that writes the class before anything paints. One line, no changes to
@@ -159,8 +161,10 @@ export const handle = async ({ event, resolve }) =>
 
 	<h3>If you send a Content-Security-Policy</h3>
 	<p>
-		The script is inline, so a policy without <Code>'unsafe-inline'</Code> drops it. Nothing breaks loudly
-		— you get a console warning and the flash back. Allow it by its hash:
+		Good, always use protection. The script is inline, so a policy without <Code
+			>'unsafe-inline'</Code
+		> drops it. Nothing breaks loudly — you get a console warning and the flash back. Allow it by its
+		hash:
 	</p>
 	<div class="mt-5 overflow-hidden rounded-lg border border-border">
 		<CodeBlock code={csp(data.scriptHash)} label="response header" />
@@ -184,16 +188,22 @@ export const handle = async ({ event, resolve }) =>
 		site, use the hash.
 	</p>
 
-	<h2 id="toaster">4. Mount the toaster</h2>
+	<h2 id="toaster">4. Mount the toaster and the confirm dialog</h2>
 	<p>
-		Only needed if you want toasts. One instance in the root layout serves the whole app, and
-		<Code>toast()</Code> works from anywhere, including outside components.
+		Yes, mount. Svelte picked that word, not us. You need <Code>Toaster</Code> for
+		<Code>toast()</Code> and <Code>ConfirmDialog</Code> for <Code>await confirm()</Code>, so leave
+		out what you don't use. One of each in the root layout satisfies the whole app.
 	</p>
 	<div class="mt-5 overflow-hidden rounded-lg border border-border">
 		<CodeBlock code={layout} label="src/routes/+layout.svelte" />
 	</div>
+	<p>
+		What both functions take is on the <a href="/components/toaster">Toaster</a> and
+		<a href="/components/confirm-dialog">ConfirmDialog</a> pages.
+	</p>
 
 	<h2 id="use">5. Use it</h2>
+	<p>Click the button. If something pops up, you did everything right.</p>
 	<div class="mt-5 overflow-hidden rounded-lg border border-border">
 		<CodeBlock code={usage} label="src/routes/+page.svelte" />
 	</div>

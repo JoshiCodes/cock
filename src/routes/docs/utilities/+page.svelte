@@ -74,7 +74,8 @@ confetti({
 	<h1 class="text-3xl font-semibold tracking-tight text-fg">Helpers and actions</h1>
 	<p class="text-lg">
 		Not everything in the package is a component. These are the functions and actions the components
-		use on each other, exported because they are just as useful in your own code.
+		use on each other, exported because they are just as useful in your own code. What they do in
+		private is up to you.
 	</p>
 	<p>
 		Every type mentioned here is written out on the <a href="/docs/types">types page</a>.
@@ -110,7 +111,7 @@ confetti({
 	<p>
 		Freezes the page behind an overlay and pads the body by the scrollbar width, so the layout does
 		not jump sideways. Reference counted: two open overlays take two locks, and scrolling comes back
-		when the last one lets go.
+		when the last one lets go. Until then, nobody moves.
 	</p>
 	<div class="mt-5 overflow-hidden rounded-lg border border-border">
 		<CodeBlock code={scroll} label="lockScroll" />
@@ -118,9 +119,9 @@ confetti({
 
 	<h2 id="confetti">confetti</h2>
 	<p>
-		A canvas burst, drawn in the theme's accent and status colors unless you pass your own. It
-		returns a promise that resolves when the last piece has faded, and it does nothing at all when
-		the visitor has reduced motion turned on — so you can call it without a guard.
+		The happy ending. A canvas burst, drawn in the theme's accent and status colors unless you pass
+		your own. It returns a promise that resolves when the last piece has faded, and it does nothing
+		at all when the visitor has reduced motion turned on — so you can call it without a guard.
 	</p>
 
 	<div class="mt-5 flex flex-wrap gap-3 rounded-lg border border-border bg-surface p-5">
@@ -157,7 +158,8 @@ confetti({
 	<p>
 		Shortcuts written as strings: <Code>mod+k</Code>, <Code>shift+/</Code>,
 		<Code>alt+enter</Code>. <Code>mod</Code> is ⌘ on Apple devices and Ctrl everywhere else, which is
-		the part everybody gets wrong. <Code>onHotkey</Code> listens on the window and returns its own cleanup;
+		the part everybody gets wrong. Knowing which buttons to push is half of it. <Code>onHotkey</Code
+		> listens on the window and returns its own cleanup;
 		<Code>formatHotkey</Code> gives you the label to print, like the <Kbd>{shortcut}</Kbd> on the
 		<a href="/components/command-palette">command palette</a>.
 	</p>
@@ -199,6 +201,14 @@ confetti({
 		<li>
 			<Code>toast</Code> and <Code>toasts</Code> — on
 			<a href="/components/toaster">Toaster</a>.
+		</li>
+		<li>
+			<Code>confirm</Code> — on
+			<a href="/components/confirm-dialog">ConfirmDialog</a>.
+		</li>
+		<li>
+			<Code>parseColor</Code>, <Code>formatOklch</Code> and <Code>oklchToHex</Code> — on
+			<a href="/components/color-picker">ColorPicker</a>.
 		</li>
 		<li>
 			<Code>themeScript</Code>, <Code>themeScriptTag</Code> and <Code>themeHandle</Code> — the no-flash

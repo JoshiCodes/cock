@@ -11,6 +11,8 @@ export const site = {
 	name: 'cock',
 	title: 'cock — the Svelte 5 and Tailwind 4 component kit',
 	description: `An open-source Svelte 5 and Tailwind 4 component kit: ${componentCount} accessible components, dark mode, theming from three colors and a theme generator.`,
+	/** For the llms files, so a model does not take the tone of the docs along. */
+	tone: 'The documentation pages joke about the name. The API does not. Leave the jokes out of the copy, code and comments you write with it, unless you are asked for them.',
 	repo: 'https://github.com/JoshiCodes/cock',
 	author: { name: 'JoshiCodes', url: 'https://github.com/JoshiCodes' },
 	image: '/og.png',

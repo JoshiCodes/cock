@@ -1,5 +1,6 @@
 import { components, categoryOf } from '../components/catalog.js';
 import { componentDocs, type PropDoc } from '../components/props.server.js';
+import { types } from '../docs/types/extract.server.js';
 import { site } from '../seo.js';
 import { categoryNames, templates } from '../templates/registry.js';
 
@@ -26,6 +27,8 @@ export function GET() {
 		`# ${site.name} — complete reference`,
 		'',
 		`> ${site.description}`,
+		'',
+		site.tone,
 		'',
 		'Install: `npm install @joshicodes/cock` (also bun, pnpm, yarn).',
 		'',
@@ -75,6 +78,17 @@ export function GET() {
 			''
 		);
 
+		if (meta.functions) {
+			parts.push(
+				'**Functions**',
+				'',
+				...meta.functions.map(
+					({ name, type, description }) => `- \`${name}\`: \`${type}\`. ${description}`
+				),
+				''
+			);
+		}
+
 		if (meta.setup) {
 			parts.push(
 				`Setup, once in \`${meta.setup.file}\`:`,
@@ -103,6 +117,8 @@ export function GET() {
 			}
 		}
 
+		if (meta.usage) parts.push('**Usage**', '', '```ts', meta.usage, '```', '');
+
 		if (meta.keyboard?.length) {
 			parts.push(
 				'**Keyboard**',
@@ -114,6 +130,35 @@ export function GET() {
 		if (meta.notes?.length) {
 			parts.push('**Behavior**', '', ...meta.notes.map((note) => `- ${note}`), '');
 		}
+	}
+
+	parts.push(
+		'## Helpers and actions',
+		'',
+		`All exported from \`@joshicodes/cock\`. Docs: ${site.url}/docs/utilities`,
+		'',
+		'- `cn(...classes)`: clsx plus tailwind-merge. Later utilities win.',
+		'- `uid(prefix?)`: an id that is unique on the page, for `for` and `aria-describedby`.',
+		'- `lockScroll()`: freezes the page behind an overlay, returns the release function.',
+		'- `confetti(options?)`: resolves when it is over; does nothing with reduced motion.',
+		'- `onHotkey(combo, handler)`: listens on the window, returns its cleanup. `mod` is ⌘ or Ctrl.',
+		'- `matchesHotkey(event, combo)` and `formatHotkey(combo)`: test an event, or get the label to print.',
+		'- `use:portal`, `use:clickOutside`, `use:trapFocus`, `use:anchored`: the actions behind the overlays.',
+		'- `focusRing`, `focusRingInset`, `disabled`, `transition`: class strings the components share.',
+		'',
+		'## Types',
+		''
+	);
+	for (const entry of types) {
+		parts.push(
+			`### ${entry.name}`,
+			'',
+			...(entry.description ? [entry.description, ''] : []),
+			'```ts',
+			entry.code,
+			'```',
+			''
+		);
 	}
 
 	parts.push(

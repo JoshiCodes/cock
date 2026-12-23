@@ -1,4 +1,4 @@
-<!-- Pass an options array, or supply your own <option> elements as children. -->
+<!-- Pass an options array, or supply your own <option> elements as children. It is open to both. -->
 <script lang="ts">
 	import { Select } from '@joshicodes/cock';
 

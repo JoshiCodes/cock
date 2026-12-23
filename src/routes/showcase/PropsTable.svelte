@@ -27,7 +27,8 @@
 	const columns: Record<string, string> = {
 		prop: 'Prop',
 		snippet: 'Snippet',
-		event: 'Event'
+		event: 'Event',
+		function: 'Function'
 	};
 	let kind = $derived(columns[rows[0]?.kind] ?? 'Prop');
 </script>
@@ -40,7 +41,7 @@
 			<tr>
 				<th class="w-48">{kind}</th>
 				<th>Type</th>
-				<th class="w-32">Default</th>
+				{#if kind !== 'Function'}<th class="w-32">Default</th>{/if}
 			</tr>
 		</thead>
 		<tbody>
@@ -67,13 +68,15 @@
 						<!-- prettier-ignore -->
 						<code class="font-mono text-xs break-words text-accent">{#each parts(row.type) as part, index (index)}{#if part.link}<a href="/docs/types#{part.text}" class="underline underline-offset-2">{part.text}</a>{:else}{part.text}{/if}{/each}</code>
 					</td>
-					<td class="align-top">
-						{#if row.default}
-							<code class="font-mono text-xs break-words text-fg-muted">{row.default}</code>
-						{:else}
-							<span class="text-fg-subtle">—</span>
-						{/if}
-					</td>
+					{#if kind !== 'Function'}
+						<td class="align-top">
+							{#if row.default}
+								<code class="font-mono text-xs break-words text-fg-muted">{row.default}</code>
+							{:else}
+								<span class="text-fg-subtle">—</span>
+							{/if}
+						</td>
+					{/if}
 				</tr>
 			{/each}
 		</tbody>

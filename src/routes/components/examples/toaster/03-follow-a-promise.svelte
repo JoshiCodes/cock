@@ -1,4 +1,4 @@
-<!-- One toast from start to finish. It says what is happening, then how it went. -->
+<!-- One toast from start to finish. It says what is happening, then how it went. Honest, unlike most. -->
 <script lang="ts">
 	import { Button, toast } from '@joshicodes/cock';
 

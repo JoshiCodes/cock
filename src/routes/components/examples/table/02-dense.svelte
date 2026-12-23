@@ -1,3 +1,4 @@
+<!-- Tightly packed and striped. Sizes vary. -->
 <script lang="ts">
 	import { Table } from '@joshicodes/cock';
 </script>

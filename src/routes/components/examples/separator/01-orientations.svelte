@@ -1,3 +1,4 @@
+<!-- Lying down, standing up, or with something to say in the middle. -->
 <script lang="ts">
 	import { Separator } from '@joshicodes/cock';
 </script>

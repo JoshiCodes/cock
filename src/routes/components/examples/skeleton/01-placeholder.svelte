@@ -1,4 +1,4 @@
-<!-- lines={n} stacks text placeholders; the last one is shorter on purpose. -->
+<!-- lines={n} stacks text placeholders; the last one is shorter on purpose, and perfectly happy that way. -->
 <script lang="ts">
 	import { Skeleton } from '@joshicodes/cock';
 </script>

@@ -1,3 +1,4 @@
+<!-- Hover to pause it. Otherwise it goes all night. -->
 <script lang="ts">
 	import { Badge, Marquee } from '@joshicodes/cock';
 

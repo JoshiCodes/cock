@@ -1,4 +1,4 @@
-<!-- It opens on top of a modal. Escape closes the question first, the form stays. -->
+<!-- It opens on top of a modal. Escape closes the question first, the form stays. Pulling out takes two steps here. -->
 <script lang="ts">
 	import { Button, Field, Modal, Textarea, confirm } from '@joshicodes/cock';
 
@@ -8,9 +8,10 @@
 	async function cancel() {
 		if (
 			note &&
-			!(await confirm('Throw the note away?', {
-				confirmLabel: 'Throw away',
-				cancelLabel: 'Keep writing'
+			!(await confirm('Pull out now?', {
+				description: 'You already put so much into that note.',
+				confirmLabel: 'Pull out',
+				cancelLabel: 'Stay in'
 			}))
 		)
 			return;

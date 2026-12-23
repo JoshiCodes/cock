@@ -1,4 +1,4 @@
-<!-- While loading the button is disabled, so a second submit cannot slip through. -->
+<!-- While loading the button is disabled, so a second submit cannot slip through. Give it a minute before round two. -->
 <script lang="ts">
 	import { Button } from '@joshicodes/cock';
 

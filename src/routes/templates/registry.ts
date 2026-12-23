@@ -40,11 +40,23 @@ export const categories: { slug: string; name: string; blurb: string }[] = [
 	{
 		slug: 'authentication',
 		name: 'Authentication',
-		blurb: 'Sign in, sign up and everything around the front door.'
+		blurb: 'Sign in, sign up and everything around the front door. Knock first.'
 	},
-	{ slug: 'marketing', name: 'Marketing', blurb: 'Heroes, pricing and the pages that sell.' },
-	{ slug: 'application', name: 'Application', blurb: 'Screens from inside a working product.' },
-	{ slug: 'forms', name: 'Forms', blurb: 'Longer forms, laid out and labelled.' }
+	{
+		slug: 'marketing',
+		name: 'Marketing',
+		blurb: 'Heroes, pricing and the pages that sell. Show a little, not everything.'
+	},
+	{
+		slug: 'application',
+		name: 'Application',
+		blurb: 'Screens from inside a working product. It is warm in there.'
+	},
+	{
+		slug: 'forms',
+		name: 'Forms',
+		blurb: 'Longer forms, laid out and labelled. Length is not a problem.'
+	}
 ];
 
 export const categoryNames: Record<string, string> = Object.fromEntries(

@@ -1,3 +1,4 @@
+<!-- Four sides, one component. It comes from wherever you want it. -->
 <script lang="ts">
 	import { Button, Checkbox, Drawer } from '@joshicodes/cock';
 

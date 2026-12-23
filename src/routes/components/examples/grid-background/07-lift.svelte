@@ -1,4 +1,4 @@
-<!-- `animation="lift"` raises the dots near the pointer off the page, on a spring, and sets them back down. `lift` sets how high. -->
+<!-- `animation="lift"` raises the dots near the pointer off the page, on a spring, and sets them back down. `lift` sets how high. They get up when you come close. -->
 <script lang="ts">
 	import { GridBackground, Slider } from '@joshicodes/cock';
 

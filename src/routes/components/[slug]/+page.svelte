@@ -88,7 +88,7 @@
 		</a>
 		<h1 class="text-3xl font-semibold tracking-tight text-fg">{meta.name}</h1>
 		<p class="text-lg leading-relaxed text-fg-muted">
-			<Inline text={meta.description ?? meta.summary} />
+			<Inline text={[meta.description ?? meta.summary, meta.joke].filter(Boolean).join(' ')} />
 		</p>
 
 		<div class="overflow-hidden rounded-lg border border-border">
@@ -149,11 +149,21 @@
 		<div class="space-y-2">
 			<h2 class="text-xl font-semibold tracking-tight text-fg">API</h2>
 			<p class="text-sm leading-relaxed text-fg-muted">
-				Read out of the component sources at build time, so it matches the version you installed.
-				Every component also takes <code class="font-mono text-xs text-accent">class</code>, merged
-				through tailwind-merge so your utility wins.
+				Props are read out of the component sources at build time, so they match the version you
+				installed. Every component also takes <code class="font-mono text-xs text-accent"
+					>class</code
+				>, merged through tailwind-merge so your utility wins.
 			</p>
 		</div>
+
+		{#if meta.functions}
+			<PropsTable
+				title="Functions"
+				rows={meta.functions.map((entry) => ({ ...entry, kind: 'function', required: false }))}
+				types={data.typeNames}
+			/>
+			<Separator />
+		{/if}
 
 		{#each data.docs as doc, index (doc.name)}
 			{#if index > 0}<Separator />{/if}

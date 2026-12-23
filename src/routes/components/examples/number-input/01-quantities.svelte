@@ -1,4 +1,4 @@
-<!-- Type a letter into one of these, or scroll over it. Nothing jumps. -->
+<!-- Type a letter into one of these, or scroll over it. Nothing jumps, it stays the size you gave it. -->
 <script lang="ts">
 	import { Field, NumberInput } from '@joshicodes/cock';
 

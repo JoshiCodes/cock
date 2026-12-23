@@ -111,7 +111,7 @@ function declaration(source: string, name: string): { code: string; description?
 
 const groups: Record<string, string> = {
 	components: 'Component types',
-	state: 'Theme and toasts',
+	state: 'Theme, toasts and confirm',
 	actions: 'Actions',
 	utils: 'Helpers'
 };

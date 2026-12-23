@@ -13,12 +13,15 @@ export function GET() {
 		'',
 		`> ${site.description}`,
 		'',
+		site.tone,
+		'',
 		'Svelte 5 and Tailwind 4 only. Install with `npm install @joshicodes/cock`.',
 		'Theming is three CSS variables (`--ck-bg`, `--ck-fg`, `--ck-accent`); every other',
 		'color is mixed from them with `color-mix`, so overriding one re-skins the rest.',
+		'`toast()` needs one `<Toaster />` in the root layout, `await confirm()` one `<ConfirmDialog />`.',
 		'',
 		section('Docs', [
-			`- [Getting started](${site.url}/docs/getting-started): install, Tailwind setup, and the hook that prevents a dark-mode flash`,
+			`- [Getting started](${site.url}/docs/getting-started): install, Tailwind setup, the hook that prevents a dark-mode flash, and where Toaster and ConfirmDialog go`,
 			`- [Theming](${site.url}/docs/theming): the token system, scoped themes and the runtime API`,
 			`- [Helpers and actions](${site.url}/docs/utilities): cn, uid, lockScroll, confetti, hotkeys and the four actions`,
 			`- [Types](${site.url}/docs/types): every exported type, written out`,
@@ -26,7 +29,7 @@ export function GET() {
 			`- [Component index](${site.url}/components): all components with examples and props`,
 			`- [Theme generator](${site.url}/themes): generate a palette and copy the CSS`,
 			`- [Templates](${site.url}/templates): whole screens built from the kit, one Svelte file each`,
-			`- [Full API as one file](${site.url}/llms-full.txt): every component, prop, default and keyboard shortcut`
+			`- [Full API as one file](${site.url}/llms-full.txt): every component, prop, default and keyboard shortcut, plus the helpers and types`
 		]),
 		...grouped.map((group) =>
 			section(
