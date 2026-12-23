@@ -29,3 +29,7 @@ vite.config.ts.timestamp-*
 # Outputs
 *.tgz
 /.directory
+
+# Playwright
+/test-results/
+/playwright-report/

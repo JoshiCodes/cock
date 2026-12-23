@@ -3,6 +3,7 @@
 	import { fade, scale } from 'svelte/transition';
 	import { cn } from '../../utils/cn.js';
 	import { focusRing } from '../../utils/styles.js';
+	import { createLayer } from '../../utils/layers.js';
 	import { lockScroll } from '../../utils/scrollLock.js';
 	import { portal } from '../../actions/portal.js';
 	import { trapFocus } from '../../actions/trapFocus.js';
@@ -38,6 +39,7 @@
 	}: Props = $props();
 
 	const id = uid('modal');
+	const layer = createLayer();
 
 	const sizes = {
 		sm: 'max-w-sm',
@@ -53,7 +55,7 @@
 	}
 
 	function onkeydown(event: KeyboardEvent) {
-		if (event.key === 'Escape' && dismissible) {
+		if (event.key === 'Escape' && dismissible && layer.owns(event)) {
 			event.preventDefault();
 			close();
 		}
@@ -62,6 +64,11 @@
 	$effect(() => {
 		if (!open) return;
 		return lockScroll();
+	});
+
+	$effect(() => {
+		if (!open) return;
+		return layer.open();
 	});
 </script>
 

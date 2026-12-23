@@ -1,5 +1,5 @@
 {
-	"measuredAt": "2026-12-01",
+	"measuredAt": "2026-12-23",
 	"version": "1.9.0",
 	"rows": [
 		{
@@ -23,14 +23,14 @@
 		{
 			"label": "A typical app screen: card, table, modal, menu, tabs, toasts",
 			"exports": 20,
-			"raw": 68.5,
-			"gzip": 17.9
+			"raw": 69.1,
+			"gzip": 18.1
 		},
 		{
 			"label": "Everything the package exports",
 			"exports": 119,
-			"raw": 275.4,
-			"gzip": 66.2
+			"raw": 276.3,
+			"gzip": 66.5
 		}
 	],
 	"css": {

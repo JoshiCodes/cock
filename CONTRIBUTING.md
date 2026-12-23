@@ -45,9 +45,19 @@ bun run format
 bun run build
 ```
 
-CI runs `check`, `lint` and `build` on every pull request. `lint` is Prettier in
+```bash
+bun run test
+```
+
+CI runs `check`, `lint`, `build` and `test` on every pull request. `lint` is Prettier in
 check mode, so running `format` first keeps it quiet. `build` also packages the
 library and runs `publint` over the result.
+
+`test` is Playwright with axe, in Chromium, against the built site, so build
+first. The tests in `tests/` use the examples on the component pages; anything no
+example covers, such as a menu inside a modal, gets a small case in
+`tests/harness/cases`. Run `bunx playwright install chromium` once to get the
+browser.
 
 ## Adding a component
 
