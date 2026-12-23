@@ -28,9 +28,9 @@
 		},
 		{
 			"label": "Everything the package exports",
-			"exports": 119,
-			"raw": 276.3,
-			"gzip": 66.5
+			"exports": 121,
+			"raw": 300.1,
+			"gzip": 72.6
 		}
 	],
 	"css": {
