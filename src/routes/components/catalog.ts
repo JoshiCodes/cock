@@ -511,7 +511,8 @@ export const components: ComponentMeta[] = [
 			'A `<label>` wrapped around a hidden file input, which is the whole trick: clicking, tabbing to it and pressing Enter all work because the browser already does them. The drag handling is the only part written by hand.',
 		notes: [
 			'`accept` is checked on dropped files too. The browser only enforces it in its own dialog, so a drop would otherwise hand you the PDF you said you did not want.',
-			'Files that fail `accept` are dropped quietly. Compare the count you get against what you expected if you want to say something about it.',
+			'Files that fail `accept` or `maxSize` are named in the box until the next pick. `onreject` gets them too, with the reason.',
+			'`rejectMessage` changes that wording, for another language or a friendlier tone.',
 			'The input is cleared after every pick, so choosing the same file again after removing it still fires.',
 			'`multiple` appends to the list rather than replacing it; a single-file drop zone replaces.'
 		],
@@ -582,7 +583,9 @@ export const components: ComponentMeta[] = [
 			'Without a mounted `Toaster`, `toast()` still queues the message but nothing shows up. Mount it once; a second one shows every toast twice.',
 			'`toast.success`, `toast.warning`, `toast.error` and `toast.info` set the variant. All of them take the same options as `toast()`.',
 			'`duration: 0` keeps a toast until it is dismissed, which is what you want for an error with a retry action.',
-			'`toast()` returns an id that `toast.dismiss(id)` takes.'
+			'`toast()` returns an id that `toast.dismiss(id)` and `toast.update(id, options)` take.',
+			'`toast.promise()` hands the promise back, so you can still await the result or catch the error yourself.',
+			'A loading toast has no close button and no timer. It stays until it is updated or dismissed.'
 		],
 		related: ['alert', 'modal']
 	},
@@ -627,7 +630,43 @@ export const components: ComponentMeta[] = [
 			'Locks body scrolling while open, counted, so nested overlays do not unlock it early.',
 			'Focus moves to the first focusable element and returns to the opener on close.'
 		],
-		related: ['drawer', 'popover', 'command-palette']
+		related: ['confirm-dialog', 'drawer', 'popover', 'command-palette']
+	},
+	{
+		name: 'ConfirmDialog',
+		slug: 'confirm-dialog',
+		category: 'overlays',
+		summary: 'Ask before you delete, with `await confirm()` instead of a modal and its state.',
+		description:
+			'Mount `ConfirmDialog` once in your root layout, then `await confirm()` from any event handler. It resolves to `true` or `false`, like the one built into the browser, but it follows your theme.',
+		exports: ['confirm'],
+		setup: {
+			file: 'src/routes/+layout.svelte',
+			code:
+				`<script lang="ts">
+	import { ConfirmDialog } from '@joshicodes/cock';
+
+	let { children } = $props();
+<` +
+				`/script>
+
+{@render children()}
+
+<ConfirmDialog />`
+		},
+		keyboard: [
+			['Esc', 'Answers no'],
+			['Enter', 'Presses the focused button, which is Cancel at first'],
+			['Tab', 'Moves between the two buttons']
+		],
+		notes: [
+			'Write the action on the button. "Delete project" can be answered without reading the question again, "OK" cannot.',
+			'Escape and a click on the backdrop both count as no.',
+			'Asked twice at once, the second question waits until the first one is answered.',
+			'Without a mounted `ConfirmDialog` the promise rejects instead of waiting forever. The same goes for calls on the server.',
+			'`confirmLabel` and `cancelLabel` on the component set the wording for the whole app, e.g. in another language.'
+		],
+		related: ['modal', 'toaster']
 	},
 	{
 		name: 'Drawer',
@@ -1069,6 +1108,7 @@ const titles: Record<string, string> = {
 	DataTable: 'Svelte data table: sorting, selection, paging',
 	ColorPicker: 'Svelte color picker component',
 	CommandPalette: 'Svelte command palette, Ctrl+K search',
+	ConfirmDialog: 'Svelte confirm dialog you can await',
 	CopyButton: 'Copy to clipboard button for Svelte',
 	CountUp: 'Animated number counter for Svelte',
 	Drawer: 'Svelte drawer and slide-over panel',

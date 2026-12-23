@@ -1,7 +1,7 @@
 <script lang="ts">
 	import '@fontsource-variable/hanken-grotesk';
 	import './layout.css';
-	import { Toaster } from '@joshicodes/cock';
+	import { ConfirmDialog, Toaster } from '@joshicodes/cock';
 	import SiteHeader from './showcase/SiteHeader.svelte';
 
 	const { children } = $props();
@@ -39,3 +39,4 @@
 </div>
 
 <Toaster position="bottom-right" />
+<ConfirmDialog />

@@ -64,6 +64,7 @@ export { default as Tooltip } from './components/feedback/Tooltip.svelte';
 
 /* -- overlays ------------------------------------------------------------- */
 export { default as CommandPalette } from './components/overlays/CommandPalette.svelte';
+export { default as ConfirmDialog } from './components/overlays/ConfirmDialog.svelte';
 export { default as ContextMenu } from './components/overlays/ContextMenu.svelte';
 export { default as Drawer } from './components/overlays/Drawer.svelte';
 export { default as DropdownMenu } from './components/overlays/DropdownMenu.svelte';
@@ -122,9 +123,12 @@ export {
 	toast,
 	toasts,
 	type Toast,
+	type ToastMessage,
 	type ToastOptions,
+	type ToastPromiseMessages,
 	type ToastVariant
 } from './state/toast.svelte.js';
+export { confirm, type ConfirmOptions } from './state/confirm.svelte.js';
 
 /* -- actions -------------------------------------------------------------- */
 export { portal } from './actions/portal.js';
@@ -147,6 +151,7 @@ export type { BadgeVariant } from './components/primitives/Badge.svelte';
 export type { LinkVariant } from './components/primitives/Link.svelte';
 export type { StatusTone } from './components/primitives/StatusDot.svelte';
 export type { AlertVariant } from './components/feedback/Alert.svelte';
+export type { FileRejection } from './components/forms/FileDrop.svelte';
 export type { SegmentedOption } from './components/forms/SegmentedControl.svelte';
 export type { SelectOption } from './components/forms/Select.svelte';
 export type { CalendarLabels } from './components/forms/Calendar.svelte';

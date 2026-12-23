@@ -16,6 +16,8 @@
 		size?: 'sm' | 'md' | 'lg' | 'xl' | 'full';
 		/** Clicking the backdrop closes the modal. */
 		dismissible?: boolean;
+		/** `alertdialog` for a question that interrupts and needs an answer. */
+		role?: 'dialog' | 'alertdialog';
 		/** Hide the built-in close button in the header. */
 		hideClose?: boolean;
 		class?: string;
@@ -31,6 +33,7 @@
 		description,
 		size = 'md',
 		dismissible = true,
+		role = 'dialog',
 		hideClose = false,
 		class: className,
 		children,
@@ -85,7 +88,7 @@
 		></div>
 
 		<div
-			role="dialog"
+			{role}
 			aria-modal="true"
 			aria-labelledby={title ? `${id}-title` : undefined}
 			aria-describedby={description ? `${id}-desc` : undefined}
