@@ -23,13 +23,13 @@
 		{
 			"label": "A typical app screen: card, table, modal, menu, tabs, toasts",
 			"exports": 20,
-			"raw": 68.9,
-			"gzip": 18
+			"raw": 69.1,
+			"gzip": 18.1
 		},
 		{
 			"label": "Everything the package exports",
 			"exports": 119,
-			"raw": 276.1,
+			"raw": 276.3,
 			"gzip": 66.5
 		}
 	],

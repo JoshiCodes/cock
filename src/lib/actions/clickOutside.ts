@@ -1,4 +1,5 @@
 import type { Action } from 'svelte/action';
+import { containsRendered } from './portal.js';
 
 type Handler = (event: PointerEvent) => void;
 
@@ -10,17 +11,17 @@ export type ClickOutsideParams =
 			ignore?: (HTMLElement | null | undefined)[];
 	  };
 
-/** Call back when a pointer press lands outside the node. */
+/** Call back when a pointer press lands outside the node and everything rendered in it. */
 export const clickOutside: Action<HTMLElement, ClickOutsideParams> = (node, params) => {
 	let current = params;
 
 	function onPointerDown(event: PointerEvent) {
 		const target = event.target as Node | null;
-		if (!target || node.contains(target)) return;
+		if (!target || containsRendered(node, target)) return;
 
 		const handler = typeof current === 'function' ? current : current.handler;
 		const ignore = typeof current === 'function' ? [] : (current.ignore ?? []);
-		if (ignore.some((element) => element?.contains(target))) return;
+		if (ignore.some((element) => element && containsRendered(element, target))) return;
 
 		handler(event);
 	}
