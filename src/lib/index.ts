@@ -32,9 +32,11 @@ export { default as ResizablePanel } from './components/layout/ResizablePanel.sv
 export { default as ResizableHandle } from './components/layout/ResizableHandle.svelte';
 
 /* -- forms ---------------------------------------------------------------- */
+export { default as Calendar } from './components/forms/Calendar.svelte';
 export { default as Checkbox } from './components/forms/Checkbox.svelte';
 export { default as ColorPicker } from './components/forms/ColorPicker.svelte';
 export { default as Combobox } from './components/forms/Combobox.svelte';
+export { default as DatePicker } from './components/forms/DatePicker.svelte';
 export { default as Field } from './components/forms/Field.svelte';
 export { default as FileDrop } from './components/forms/FileDrop.svelte';
 export { default as Input } from './components/forms/Input.svelte';
@@ -147,6 +149,8 @@ export type { StatusTone } from './components/primitives/StatusDot.svelte';
 export type { AlertVariant } from './components/feedback/Alert.svelte';
 export type { SegmentedOption } from './components/forms/SegmentedControl.svelte';
 export type { SelectOption } from './components/forms/Select.svelte';
+export type { CalendarLabels } from './components/forms/Calendar.svelte';
+export type { DateRange } from './utils/date.js';
 export type { ComboboxOption } from './components/forms/Combobox.svelte';
 export type { StepperStep } from './components/forms/Stepper.svelte';
 export type { CollapsibleTriggerAttrs } from './components/navigation/Collapsible.svelte';

@@ -350,6 +350,47 @@ export const components: ComponentMeta[] = [
 		related: ['select', 'tag-input', 'command-palette']
 	},
 	{
+		name: 'Calendar',
+		slug: 'calendar',
+		category: 'forms',
+		summary: 'A month to pick a day or a range from.',
+		description:
+			"The panel inside `DatePicker`, on its own. Month names, weekday order and digits come from `Intl`, so it speaks the visitor's language without a locale file. Click the month to jump to another one, or to another year.",
+		keyboard: [
+			['← →', 'A day back or ahead'],
+			['↑ ↓', 'A week back or ahead'],
+			['Home End', 'First or last day of the week'],
+			['PageUp PageDown', 'A month back or ahead; with Shift, a year'],
+			['Enter', 'Picks the day']
+		],
+		notes: [
+			'Values are `YYYY-MM-DD` strings, not `Date` objects. A day has no time zone, so it cannot slip to the day before on its way to the server.',
+			'With `range`, `value` only changes once both ends are picked. The order does not matter.',
+			'A range may contain unavailable days; it just cannot start or end on one.'
+		],
+		related: ['date-picker', 'heatmap']
+	},
+	{
+		name: 'DatePicker',
+		slug: 'date-picker',
+		category: 'forms',
+		summary: 'A date field you can type into, with a calendar below it.',
+		description:
+			'Type the date the way you would write it, or pick it. The field reads the order your locale uses, takes any separator and fills in a missing year. With `range` it takes two.',
+		keyboard: [
+			['↓', 'Opens the calendar and moves into it'],
+			['Enter', 'Takes over what was typed, or picks the day'],
+			['Esc', 'Closes the calendar']
+		],
+		notes: [
+			'Values are `YYYY-MM-DD` strings whatever the field displays, and that is what a form submits when you give it a `name`. A range submits two values under that name.',
+			'Text that is not a date, or not one you allow, stays in the field, turns it red and empties the value.',
+			'On a touch screen the calendar opens without the on-screen keyboard.',
+			portalNote
+		],
+		related: ['calendar', 'input', 'popover']
+	},
+	{
 		name: 'Checkbox',
 		slug: 'checkbox',
 		category: 'forms',
