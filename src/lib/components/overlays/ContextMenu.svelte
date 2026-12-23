@@ -5,6 +5,7 @@
 	import { scale } from 'svelte/transition';
 	import { cn } from '../../utils/cn.js';
 	import { MENU } from '../../utils/context.js';
+	import { createLayer } from '../../utils/layers.js';
 	import { clickOutside } from '../../actions/clickOutside.js';
 	import { portal } from '../../actions/portal.js';
 	import type { MenuContext } from './DropdownMenu.svelte';
@@ -35,6 +36,7 @@
 	}: Props = $props();
 
 	let panel = $state<HTMLElement | null>(null);
+	const layer = createLayer();
 	let point = $state({ x: 0, y: 0 });
 	/** Whatever had focus before, so closing can hand it back. */
 	let returnTo: HTMLElement | null = null;
@@ -51,8 +53,9 @@
 		if (disabled) return;
 		event.preventDefault();
 
-		// Shift+F10 and the menu key fire this too, with no pointer to go by.
-		const keyboard = event.clientX === 0 && event.clientY === 0;
+		// Shift+F10 and the menu key fire this too, with no pointer to go by. Chromium
+		// still reports a position for those, but no button.
+		const keyboard = event.button === -1 || (event.clientX === 0 && event.clientY === 0);
 		const target = event.target as HTMLElement;
 		const box = target.getBoundingClientRect();
 		point = keyboard ? { x: box.left, y: box.bottom } : { x: event.clientX, y: event.clientY };
@@ -92,6 +95,7 @@
 
 		switch (event.key) {
 			case 'Escape':
+				if (!layer.owns(event)) return;
 				event.preventDefault();
 				event.stopPropagation();
 				closeAndRestore();
@@ -102,7 +106,7 @@
 				break;
 			case 'ArrowUp':
 				event.preventDefault();
-				list[(index - 1 + list.length) % list.length]?.focus();
+				list.at(index > 0 ? index - 1 : -1)?.focus();
 				break;
 			case 'Home':
 				event.preventDefault();
@@ -117,6 +121,11 @@
 				break;
 		}
 	}
+
+	$effect(() => {
+		if (!open) return;
+		return layer.open();
+	});
 </script>
 
 <svelte:window

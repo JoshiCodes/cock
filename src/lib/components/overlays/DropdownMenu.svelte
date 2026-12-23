@@ -10,6 +10,7 @@
 	import { scale } from 'svelte/transition';
 	import { cn } from '../../utils/cn.js';
 	import { MENU } from '../../utils/context.js';
+	import { createLayer } from '../../utils/layers.js';
 	import { anchored, type Placement } from '../../utils/anchor.js';
 	import { clickOutside } from '../../actions/clickOutside.js';
 	import { portal } from '../../actions/portal.js';
@@ -37,6 +38,7 @@
 
 	let anchor = $state<HTMLElement | null>(null);
 	let menu = $state<HTMLElement | null>(null);
+	const layer = createLayer();
 
 	setContext<MenuContext>(MENU, { close: () => closeAndRestore() });
 
@@ -65,6 +67,7 @@
 
 		switch (event.key) {
 			case 'Escape':
+				if (!layer.owns(event)) return;
 				event.preventDefault();
 				event.stopPropagation();
 				closeAndRestore();
@@ -75,7 +78,7 @@
 				break;
 			case 'ArrowUp':
 				event.preventDefault();
-				list[(index - 1 + list.length) % list.length]?.focus();
+				list.at(index > 0 ? index - 1 : -1)?.focus();
 				break;
 			case 'Home':
 				event.preventDefault();
@@ -90,6 +93,11 @@
 				break;
 		}
 	}
+
+	$effect(() => {
+		if (!open) return;
+		return layer.open();
+	});
 </script>
 
 <svelte:window onkeydown={open ? onkeydown : undefined} />

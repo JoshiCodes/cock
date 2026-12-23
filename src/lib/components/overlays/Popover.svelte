@@ -11,6 +11,7 @@
 	import { scale } from 'svelte/transition';
 	import { cn } from '../../utils/cn.js';
 	import { anchored, type Placement } from '../../utils/anchor.js';
+	import { createLayer } from '../../utils/layers.js';
 	import { clickOutside } from '../../actions/clickOutside.js';
 	import { portal } from '../../actions/portal.js';
 
@@ -34,17 +35,24 @@
 	}: Props = $props();
 
 	let anchor = $state<HTMLElement | null>(null);
+	const layer = createLayer();
 
 	function close() {
 		open = false;
 	}
 
 	function onkeydown(event: KeyboardEvent) {
-		if (event.key !== 'Escape' || !open) return;
+		if (event.key !== 'Escape' || !open || !layer.owns(event)) return;
+		event.preventDefault();
 		event.stopPropagation();
 		close();
 		anchor?.querySelector<HTMLElement>('button, [role="button"]')?.focus();
 	}
+
+	$effect(() => {
+		if (!open) return;
+		return layer.open();
+	});
 </script>
 
 <svelte:window onkeydown={open ? onkeydown : undefined} />
