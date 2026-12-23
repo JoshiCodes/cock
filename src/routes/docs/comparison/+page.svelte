@@ -82,8 +82,9 @@
 		</li>
 		<li>
 			<strong class="font-medium text-fg">Not as deep on hard widgets.</strong> The combobox filters a
-			list you already have; it does not fetch as you type. There is no date picker and no virtualized
-			list. Those are months of accessibility work each, and the libraries above have already done it.
+			list you already have; it does not fetch as you type. The date picker does days and ranges, but
+			no times. There is no virtualized list. The libraries above have put months of work into the hard
+			cases.
 		</li>
 		<li>
 			<strong class="font-medium text-fg">Not battle-tested.</strong> It is young, and it is largely one
@@ -97,8 +98,8 @@
 
 	<Alert variant="info" title="A reasonable combination" class="mt-6">
 		Nothing stops you using this for layout, forms and feedback, and reaching for Bits UI the day
-		you need a date picker. They do not fight: this kit styles its own elements and does not touch
-		Tailwind's class names.
+		you need a time picker or a slider with two handles. They do not fight: this kit styles its own
+		elements and does not touch Tailwind's class names.
 	</Alert>
 
 	<h2 id="size">Size, measured</h2>
