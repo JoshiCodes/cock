@@ -1,4 +1,4 @@
-<!-- Paste a whole code into any box; it fills from there. -->
+<!-- Paste a whole code into any box; it fills from there. All in one go, if you are impatient. -->
 <script lang="ts">
 	import { PinInput, toast } from '@joshicodes/cock';
 

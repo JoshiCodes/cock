@@ -1,4 +1,4 @@
-<!-- Drop a file on it, or tab to it and press Enter. Nothing is uploaded. -->
+<!-- Drop a file on it, or tab to it and press Enter. Nothing is uploaded, so what you drop stays between you and your browser. -->
 <script lang="ts">
 	import { Badge, Button, FileDrop } from '@joshicodes/cock';
 

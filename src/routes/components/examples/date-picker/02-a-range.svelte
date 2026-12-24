@@ -1,4 +1,4 @@
-<!-- Two months side by side, one on a phone. -->
+<!-- Two months side by side, one on a phone. For when one night is not enough. -->
 <script lang="ts">
 	import { DatePicker, type DateRange } from '@joshicodes/cock';
 

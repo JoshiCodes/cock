@@ -1,3 +1,4 @@
+<!-- Focus lands in the first field, so you can start typing with both hands. -->
 <script lang="ts">
 	import { Button, Field, Input, Modal, Select, toast } from '@joshicodes/cock';
 

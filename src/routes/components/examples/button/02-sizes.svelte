@@ -1,4 +1,4 @@
-<!-- Three text sizes and two icon-only sizes. -->
+<!-- Three text sizes and two icon-only sizes. All of them work, whatever you have heard. -->
 <script lang="ts">
 	import { Button } from '@joshicodes/cock';
 </script>

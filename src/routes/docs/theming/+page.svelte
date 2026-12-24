@@ -93,7 +93,8 @@ theme.clearTokens();                            // back to the stylesheet`;
 	<h1 class="text-3xl font-semibold tracking-tight text-fg">Theming</h1>
 	<p class="text-lg">
 		Three colors are set by hand. Surfaces, borders and secondary text are mixed from them with
-		<Code>color-mix</Code>, so changing the background re-skins everything that sits on it.
+		<Code>color-mix</Code>, so changing the background re-skins everything that sits on it. It looks
+		good in anything.
 	</p>
 
 	<h2 id="basics">The three colors</h2>
@@ -101,8 +102,8 @@ theme.clearTokens();                            // back to the stylesheet`;
 		<CodeBlock code={base} label="src/app.css" />
 	</div>
 	<p>
-		That is a complete theme. Put the same three inside <Code>.dark</Code> for the dark scheme and you
-		are done.
+		That is a complete theme. Put the same three inside <Code>.dark</Code> for people who prefer it with
+		the lights off, and you are done.
 	</p>
 
 	<h2 id="tokens">Tokens you set</h2>
@@ -186,6 +187,10 @@ theme.clearTokens();                            // back to the stylesheet`;
 	</p>
 
 	<h2 id="fonts">Typeface</h2>
+	<p>
+		Your font goes first, the fallbacks behind it. Load the font yourself; the kit does not ship
+		one. It is hung up on many things, but not on type.
+	</p>
 	<div class="mt-5 overflow-hidden rounded-lg border border-border">
 		<CodeBlock code={fonts} label="src/app.css" />
 	</div>
@@ -222,7 +227,7 @@ theme.clearTokens();                            // back to the stylesheet`;
 	<h2 id="runtime">At runtime</h2>
 	<p>
 		The <Code>theme</Code> object is plain runes state. Changes persist to local storage and the page
-		crossfades rather than snapping.
+		crossfades rather than snapping. Slow and smooth, as it should be.
 	</p>
 	<div class="mt-5 overflow-hidden rounded-lg border border-border">
 		<CodeBlock code={runtime} label="anywhere.ts" />

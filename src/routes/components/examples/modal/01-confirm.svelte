@@ -1,3 +1,4 @@
+<!-- For a plain yes or no, ConfirmDialog is shorter. This one is for when you have more to say. -->
 <script lang="ts">
 	import { Button, Modal, toast } from '@joshicodes/cock';
 

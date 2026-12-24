@@ -7,7 +7,8 @@
  * shipped to the browser.
  */
 
-export type PropKind = 'prop' | 'snippet' | 'event';
+/** `function` never comes from a component; it is for the helpers listed in catalog.ts. */
+export type PropKind = 'prop' | 'snippet' | 'event' | 'function';
 
 export interface PropDoc {
 	name: string;

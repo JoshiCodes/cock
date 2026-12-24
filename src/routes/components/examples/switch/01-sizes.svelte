@@ -1,3 +1,4 @@
+<!-- Two sizes, both turn on at the first touch. -->
 <script lang="ts">
 	import { Switch } from '@joshicodes/cock';
 

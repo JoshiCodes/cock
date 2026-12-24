@@ -1,3 +1,4 @@
+<!-- It is not stuck, it is concentrating. -->
 <script lang="ts">
 	import { Spinner } from '@joshicodes/cock';
 </script>

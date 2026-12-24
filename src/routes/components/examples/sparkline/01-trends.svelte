@@ -1,3 +1,4 @@
+<!-- Stretches to fill whatever you put it in. -->
 <script lang="ts">
 	import { Card, Sparkline } from '@joshicodes/cock';
 

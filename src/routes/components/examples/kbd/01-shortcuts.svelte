@@ -1,3 +1,4 @@
+<!-- Say the combination out loud, with confidence. -->
 <script lang="ts">
 	import { Kbd } from '@joshicodes/cock';
 </script>

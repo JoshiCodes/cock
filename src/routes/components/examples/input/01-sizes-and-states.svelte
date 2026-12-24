@@ -1,3 +1,4 @@
+<!-- Small, medium and large. Whatever you pick, it takes the same amount. -->
 <script lang="ts">
 	import { Input } from '@joshicodes/cock';
 </script>

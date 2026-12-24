@@ -1,4 +1,4 @@
-<!-- First click starts it, second click ends it, in either direction. -->
+<!-- First click starts it, second click ends it, in either direction. It is flexible. -->
 <script lang="ts">
 	import { Calendar, type DateRange } from '@joshicodes/cock';
 

@@ -33,7 +33,7 @@
 		<p class="text-lg leading-relaxed text-fg-muted">
 			{stats.components} components across {stats.pages} pages — a few, like the card and its header,
 			are documented together. Each page covers the props, the keyboard behavior and the things worth
-			knowing before you use it.
+			knowing before you use it. All of them are up already.
 		</p>
 	</header>
 

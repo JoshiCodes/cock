@@ -1,4 +1,4 @@
-<!-- Panels only render while selected. Try the arrow keys once a tab has focus. -->
+<!-- Panels only render while selected. Try the arrow keys once a tab has focus. It likes a steady rhythm. -->
 <script lang="ts">
 	import { Tab, TabList, TabPanel, Tabs } from '@joshicodes/cock';
 

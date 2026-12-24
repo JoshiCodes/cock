@@ -1,3 +1,4 @@
+<!-- Arrow keys move between items, Escape closes. It goes down and comes back up as often as you like. -->
 <script lang="ts">
 	import {
 		Button,

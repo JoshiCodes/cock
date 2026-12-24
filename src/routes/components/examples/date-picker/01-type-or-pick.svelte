@@ -1,4 +1,4 @@
-<!-- Type it, with whatever separators you like, or open the calendar. -->
+<!-- Type it, with whatever separators you like, or open the calendar. It takes it both ways. -->
 <script lang="ts">
 	import { DatePicker } from '@joshicodes/cock';
 

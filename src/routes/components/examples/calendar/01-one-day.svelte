@@ -1,4 +1,4 @@
-<!-- Click the month name to jump further. Hens do not work weekends. -->
+<!-- Click the month name to jump further. Hens do not work weekends. He does, but nobody asked him to. -->
 <script lang="ts">
 	import { Calendar } from '@joshicodes/cock';
 

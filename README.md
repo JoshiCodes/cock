@@ -30,6 +30,12 @@
 menus, tables and a few effects, with the keyboard handling and dark mode already
 done. Two runtime dependencies: `clsx` and `tailwind-merge`.
 
+Yes, it is called cock. The acronym was noticed afterwards and then kept on purpose.
+Size isn't everything, but 97 components certainly help. The docs are full of jokes
+about it, the API is not, so your code stays safe for work apart from the import line.
+
+It goes in within seconds:
+
 ```bash
 bun add @joshicodes/cock
 ```
@@ -54,7 +60,8 @@ Import the tokens after Tailwind in your global stylesheet:
 </Card>
 ```
 
-Three colors are set by hand, everything else is mixed from them with `color-mix`:
+Three colors are set by hand, everything else is mixed from them with `color-mix`. It
+looks good in anything:
 
 ```css
 :root {
@@ -70,7 +77,8 @@ dark-mode hook and the generator — is on
 
 ## A note
 
-I am not good at frontend design. That is why I made this kit. A lot of the design
+I am not good at frontend design. That is why I made this kit. Some people buy a sports
+car instead. A lot of the design
 work was done with Claude Code, but I went over it myself. I intend to keep the kit
 simple and easy to use while still shipping what a project needs. If you want to fix
 something or add something new, open an issue or a pull request —

@@ -1,4 +1,4 @@
-<!-- Thin scrollbars in the theme's colors, and a shadow on whichever edge still has more to give. -->
+<!-- Thin scrollbars in the theme's colors, and a shadow on whichever edge still has more to give. Keep going down. -->
 <script lang="ts">
 	import { ScrollArea } from '@joshicodes/cock';
 

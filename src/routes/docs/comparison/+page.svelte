@@ -15,9 +15,9 @@
 <Prose>
 	<h1 class="text-3xl font-semibold tracking-tight text-fg">How it compares</h1>
 	<p class="text-lg">
-		Svelte has good component libraries already. This one exists because none of them worked the way
-		I wanted to start a project, not because they are bad. Here is the honest version of where it
-		sits.
+		Comparing is a bad habit, and everybody does it. Svelte has good component libraries already.
+		This one exists because none of them worked the way I wanted to start a project, not because
+		they are bad. Here is the honest version of where it sits.
 	</p>
 
 	<h2 id="table">The shape of each one</h2>
@@ -76,9 +76,9 @@
 	<h2 id="not">What it is not</h2>
 	<ul>
 		<li>
-			<strong class="font-medium text-fg">Not headless.</strong> It has opinions about how things look.
-			If you want behavior with no styling, Bits UI is the better answer, and this kit does not try to
-			compete with it.
+			<strong class="font-medium text-fg">Not headless.</strong> It very much has a head, and opinions
+			about how things look. If you want behavior with no styling, Bits UI is the better answer, and this
+			kit does not try to compete with it.
 		</li>
 		<li>
 			<strong class="font-medium text-fg">Not as deep on hard widgets.</strong> The combobox filters a
@@ -88,7 +88,8 @@
 		</li>
 		<li>
 			<strong class="font-medium text-fg">Not battle-tested.</strong> It is young, and it is largely one
-			person's taste. The bits that exist are tested by use rather than by a suite.
+			person's taste. Browser tests cover the overlays, the combobox, the date picker, the toasts and
+			the file drop. The rest is tested by use, so handle it with care.
 		</li>
 		<li>
 			<strong class="font-medium text-fg">Not framework-agnostic.</strong> Svelte 5 and Tailwind 4, nothing
@@ -104,8 +105,9 @@
 
 	<h2 id="size">Size, measured</h2>
 	<p>
-		Every row is a real bundle: a Vite library build against the published package, minified, Svelte
-		treated as external, then gzipped. Measured on {bundle.measuredAt} against version {bundle.version}.
+		Measured from the base, no rounding up. Every row is a real bundle: a Vite library build against
+		the published package, minified, Svelte treated as external, then gzipped. Measured on {bundle.measuredAt}
+		against version {bundle.version}.
 	</p>
 	<div class="mt-5">
 		<Table>

@@ -1,6 +1,6 @@
 # Contributing
 
-Issues and pull requests are welcome — a bug, a missing prop, a component you
+Want to touch it? Issues and pull requests are welcome — a bug, a missing prop, a component you
 keep writing by hand. If the change is large, open an issue first so we agree on
 the shape of it before you spend an evening on it.
 
@@ -64,7 +64,10 @@ browser.
 1. Write it in `src/lib/components/<group>/Name.svelte` and export it from
    `src/lib/index.ts`.
 2. Describe it in `src/routes/components/catalog.ts`: the summary, the keyboard
-   behavior, what it is related to. Props are not listed there —
+   behavior, what it is related to, and a `joke`. The joke is one short line about
+   what the component does that also works about the other thing; it shows up on the
+   page and stays out of the summary, because search results and `llms.txt` use that
+   one. Templates stay clean too, people paste those into real sites. Props are not listed there —
    `props.server.ts` reads them out of the component source, so the table on the
    page cannot drift from the real signature.
 3. Update the count in `README.md` and the `description` in `package.json`.
@@ -74,6 +77,8 @@ browser.
    `src/routes/components/examples/<slug>/01-name.svelte`. The number orders the
    examples and the rest of the filename becomes the heading; an opening HTML
    comment is used as the caption and left out of the displayed source.
+5. If it comes with a function, like `toast` or `confirm`, list the signature under
+   `functions` in the catalog. Those are typed by hand.
 
 ### Conventions worth copying
 

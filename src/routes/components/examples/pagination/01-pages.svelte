@@ -1,4 +1,4 @@
-<!-- Narrow the window: the numbers give way to the position. -->
+<!-- Narrow the window: the numbers give way to the position. There is always one that fits. -->
 <script lang="ts">
 	import { Pagination } from '@joshicodes/cock';
 

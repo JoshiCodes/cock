@@ -1,4 +1,4 @@
-<!-- Needs the ConfirmDialog from the setup above. -->
+<!-- Needs the ConfirmDialog from the setup above. Danger paints the button red. -->
 <script lang="ts">
 	import { Button, confirm, toast } from '@joshicodes/cock';
 

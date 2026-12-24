@@ -1,3 +1,4 @@
+<!-- Every digit rolls to its new value. Read the number out in a meeting, if you dare. -->
 <script lang="ts">
 	import { Button, Odometer } from '@joshicodes/cock';
 

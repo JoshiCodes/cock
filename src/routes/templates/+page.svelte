@@ -34,7 +34,8 @@
 		</h1>
 		<p class="mt-5 max-w-xl text-lg leading-relaxed text-fg-muted">
 			Login pages, pricing tables, settings, dashboards. Every one is a single Svelte file made from
-			the kit, so it follows your theme and you can change any line of it.
+			the kit, so it follows your theme and you can change any line of it. The copy in them is
+			clean, so you can show them to your boss.
 		</p>
 	</div>
 </GridBackground>
